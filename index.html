@@ -59,8 +59,8 @@
             <nav class="strata reveal" aria-label="Projects">
                 <canvas aria-hidden="true"></canvas>
                 <ol class="strata-labels">
-                    <li><a href="https://dl.acm.org/doi/10.1145/3770762.3772619" data-project="work-01" target="_blank" rel="noopener"><span class="strata-index">01</span><span class="strata-name">SIGCSE 2026 paper</span><span class="strata-meta">Paper · 2026</span></a></li>
-                    <li><a href="https://github.com/gabrielchasukjin/cloi" data-project="work-02" target="_blank" rel="noopener"><span class="strata-index">02</span><span class="strata-name">Cloi</span><span class="strata-meta">Open source · 2025</span></a></li>
+                    <li><a href="https://github.com/gabrielchasukjin/cloi" data-project="work-01" target="_blank" rel="noopener"><span class="strata-index">01</span><span class="strata-name">Cloi</span><span class="strata-meta">Open source · 2025</span></a></li>
+                    <li><a href="https://dl.acm.org/doi/10.1145/3770762.3772619" data-project="work-02" target="_blank" rel="noopener"><span class="strata-index">02</span><span class="strata-name">SIGCSE 2026 paper</span><span class="strata-meta">Paper · 2026</span></a></li>
                     <li><a href="https://datascience.ucsd.edu/32-undergraduate-scholarships/" data-project="work-03" target="_blank" rel="noopener"><span class="strata-index">03</span><span class="strata-name">Speech emotion recognition</span><span class="strata-meta">Research · 2024</span></a></li>
                     <li><a href="https://github.com/dsc-courses/dsc80-2026-fa/blob/main/projects/proj02/project.ipynb" data-project="work-04" target="_blank" rel="noopener"><span class="strata-index">04</span><span class="strata-name">DSC 80: Loan Applications</span><span class="strata-meta">Teaching · 2024</span></a></li>
                     <li><a href="https://github.com/gabrielchasukjin/LanguageModel/blob/main/model.ipynb" data-project="work-05" target="_blank" rel="noopener"><span class="strata-index">05</span><span class="strata-name">N-gram language model</span><span class="strata-meta">Study project · 2023</span></a></li>
@@ -71,22 +71,6 @@
             <template id="project-data">
             <ul class="work-grid">
                 <li id="work-01">
-                    <a class="work-card" href="https://dl.acm.org/doi/10.1145/3770762.3772619" target="_blank" rel="noopener">
-                        <div class="work-media">
-                            <div class="work-card-image">
-                                <img src="assests/contentgen-hero.png" alt="ContentGen — JupyterLab extension generating a practice question">
-                            </div>
-                        </div>
-                        <div class="work-card-body">
-                            <p class="work-meta"><span class="work-index">01</span>Paper · 2026</p>
-                            <p class="work-honor">Accepted to ACM SIGCSE 2026</p>
-                            <h3 class="work-card-title">ContentGen: Improving LLM-Generated Educational Content for Data Science<span class="work-arrow" aria-hidden="true">↗</span></h3>
-                            <p class="work-authors">Jiaen Yu*, Ylesia Wu*, Gabriel Cha, Ayush Shah, Sam Lau · UC San Diego</p>
-                            <p class="work-card-blurb">We needed practice problems for the intro data science courses we taught at UCSD, so we built a JupyterLab tool that drafts questions from the instructor's own notebook, then tested which prompts actually made them better. Six instructors tried it and found it useful.</p>
-                        </div>
-                    </a>
-                </li>
-                <li id="work-02">
                     <a class="work-card" href="https://github.com/gabrielchasukjin/cloi" target="_blank" rel="noopener">
                         <div class="work-media">
                             <div class="work-card-image">
@@ -98,10 +82,26 @@
                             </figure>
                         </div>
                         <div class="work-card-body">
-                            <p class="work-meta"><span class="work-index">02</span>Open source · 2025 · <span class="work-stars">★ <span id="star-count-inline">395</span> on GitHub</span></p>
+                            <p class="work-meta"><span class="work-index">01</span>Open source · 2025 · <span class="work-stars">★ <span id="star-count-inline">395</span> on GitHub</span></p>
                             <p class="work-honor yc">Y Combinator interview, Summer 2025</p>
                             <h3 class="work-card-title">Cloi: a local debugging agent for the terminal<span class="work-arrow" aria-hidden="true">↗</span></h3>
                             <p class="work-card-blurb">Most AI debuggers send your stack traces and source code to someone else's server, which is a dealbreaker when your code or data is private. I wanted one that never leaves your laptop. Cloi reads the error, pulls in the parts of your codebase that matter, and suggests a small fix you can accept or reject — because most bugs just need the right context.</p>
+                        </div>
+                    </a>
+                </li>
+                <li id="work-02">
+                    <a class="work-card" href="https://dl.acm.org/doi/10.1145/3770762.3772619" target="_blank" rel="noopener">
+                        <div class="work-media">
+                            <div class="work-card-image">
+                                <img src="assests/contentgen-hero.png" alt="ContentGen — JupyterLab extension generating a practice question">
+                            </div>
+                        </div>
+                        <div class="work-card-body">
+                            <p class="work-meta"><span class="work-index">02</span>Paper · 2026</p>
+                            <p class="work-honor">Accepted to ACM SIGCSE 2026</p>
+                            <h3 class="work-card-title">ContentGen: Improving LLM-Generated Educational Content for Data Science<span class="work-arrow" aria-hidden="true">↗</span></h3>
+                            <p class="work-authors">Jiaen Yu*, Ylesia Wu*, Gabriel Cha, Ayush Shah, Sam Lau · UC San Diego</p>
+                            <p class="work-card-blurb">We needed practice problems for the intro data science courses we taught at UCSD, so we built a JupyterLab tool that drafts questions from the instructor's own notebook, then tested which prompts actually made them better. Six instructors tried it and found it useful.</p>
                         </div>
                     </a>
                 </li>
@@ -157,6 +157,9 @@
         <footer class="site-footer">
             <a href="https://www.linkedin.com/in/gabrielcha/" target="_blank">LinkedIn</a>
             <a href="https://github.com/gabrielchasukjin" target="_blank">GitHub</a>
+            <div class="site-interests">
+                <a href="https://gabrielchasukjin.github.io/airbnb-np-yield-analysis/" target="_blank" rel="noopener" title="Field Note 01: National Park Sanctuary & STR Yield Analysis">interests &middot; national park sanctuary</a>
+            </div>
         </footer>
     </div>
 

@@ -1105,6 +1105,28 @@ footer.site-footer .sep {
     color: var(--accent);
 }
 
+.main-wrapper .site-footer .site-interests {
+    flex-basis: 100%;
+    margin-top: 18px;
+    text-align: center;
+}
+
+.main-wrapper .site-footer .site-interests a {
+    font-family: var(--mono);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.04em;
+    color: var(--ink-faint);
+    opacity: 0.38;
+    transition: opacity 0.25s ease, color 0.25s ease;
+}
+
+.main-wrapper .site-footer .site-interests a:hover,
+.main-wrapper .site-footer .site-interests a:focus-visible {
+    opacity: 0.95;
+    color: var(--accent);
+}
+
 /* preserved legacy footer */
 footer {
     text-align: center;
