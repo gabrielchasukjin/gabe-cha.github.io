@@ -84,20 +84,20 @@
                         <div class="work-card-body">
                             <p class="work-meta"><span class="work-index">01</span>Open source &middot; 2025</p>
                             <p class="work-honor yc">Selected for an in-person Y Combinator interview &middot; Summer 2025</p>
-                            <h3 class="work-card-title">Cloi: an on-device terminal debugging harness<span class="work-arrow" aria-hidden="true">↗</span></h3>
-                            <p class="work-card-blurb">It started with a 2 a.m. question: why ship private repository code to a remote cluster just to untangle a stack trace? Over a single weekend, I dug into how quantized local checkpoints attend to tracebacks, built an AST-guided retriever that isolates the exact broken call frames, and wired a deterministic unified-diff patcher that runs entirely on laptop silicon. Weeks after pushing the first commit, we were at Y Combinator in Summer 2025 interviewing in person and demoing it live.</p>
+                            <h3 class="work-card-title">Cloi: a local debugging agent for the terminal<span class="work-arrow" aria-hidden="true">↗</span></h3>
+                            <p class="work-card-blurb">It started with a question: why send private stack traces and source code to someone else's server just to fix a bug in the terminal? I hooked into zsh so terminal output streams straight to a rotating local log, paired 500 MB CodeBERT embeddings with BM25 keyword search to pull the exact files behind a crash, and wired local Ollama weights (like Phi-4) to propose a clean diff you can accept or reject on your laptop. That build took us to an in-person Y Combinator interview in Summer 2025.</p>
                             <div class="work-story-strip">
                                 <figure class="story-step">
-                                    <img src="assests/codebuger_ex.png" alt="Trace and AST call-frame isolation inside the terminal">
-                                    <figcaption><strong>01 &middot; Tracing the Black Box</strong><span>Opened raw attention maps on 4,000-line files to see why small local weights lost line numbers, then wrote an AST slicer to prune noise.</span></figcaption>
+                                    <img src="assests/codebuger_ex.png" alt="CodeBERT and BM25 hybrid retrieval matching a terminal stack trace">
+                                    <figcaption><strong>01 &middot; CodeBERT + BM25 Retrieval</strong><span>Combined 500 MB CodeBERT embeddings with BM25 keyword search and a zsh log hook so only the files tied to the traceback enter context.</span></figcaption>
                                 </figure>
                                 <figure class="story-step">
-                                    <img src="assests/cloi-hero.png" alt="Cloi unified-diff patch loop running locally via npx">
-                                    <figcaption><strong>02 &middot; Zero to Shipped in 72 Hours</strong><span>Went from reading local inference specs on Friday night to publishing a zero-config npm CLI harness by Monday morning.</span></figcaption>
+                                    <img src="assests/cloi-hero.png" alt="Cloi diff patch loop running locally via npm">
+                                    <figcaption><strong>02 &middot; Zero-Setup Local Weights</strong><span>Shipped `@cloi-ai/cloi` on npm so a single `cloi` command indexes the repo, runs local Ollama checkpoints, and previews the diff in place.</span></figcaption>
                                 </figure>
                                 <figure class="story-step">
                                     <img src="assests/about/yc-interview.jpg" alt="Gabriel at the Y Combinator interview in Summer 2025">
-                                    <figcaption><strong>03 &middot; Y Combinator Interview (&rsquo;25)</strong><span>Flew out for our in-person Y Combinator interview in Summer 2025 to walk partners through live on-device patch loops.</span></figcaption>
+                                    <figcaption><strong>03 &middot; Y Combinator Interview (&rsquo;25)</strong><span>Flew out for our in-person Y Combinator interview in Summer 2025 to walk partners through live on-device terminal debugging.</span></figcaption>
                                 </figure>
                             </div>
                         </div>
