@@ -29,7 +29,7 @@
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
     <script src="theme.js?v=1"></script>
     <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="styles.css?v=90">
+    <link rel="stylesheet" href="styles.css?v=91">
 </head>
 <body>
 
@@ -74,18 +74,32 @@
                     <a class="work-card" href="https://github.com/gabrielchasukjin/cloi" target="_blank" rel="noopener">
                         <div class="work-media">
                             <div class="work-card-image">
-                                <video src="assests/cloi-demo.mp4" poster="assests/cloi-hero.png" muted loop playsinline preload="metadata" aria-label="Cloi fixing a failing command in the terminal"></video>
+                                <video src="assests/cloi-demo.mp4" poster="assests/cloi-hero.png" muted loop playsinline preload="metadata" aria-label="Cloi patching a broken command in the terminal"></video>
                             </div>
                             <figure class="yc-polaroid">
-                                <img src="assests/about/yc-interview.jpg" alt="Gabriel at the Y Combinator interview, summer 2025">
-                                <figcaption>yc interview, &rsquo;25</figcaption>
+                                <img src="assests/about/yc-interview.jpg" alt="Gabriel at Y Combinator for an in-person interview, Summer 2025">
+                                <figcaption>Invited to Y Combinator for an in-person interview (Summer &rsquo;25) weeks after shipping Cloi.</figcaption>
                             </figure>
                         </div>
                         <div class="work-card-body">
-                            <p class="work-meta"><span class="work-index">01</span>Open source · 2025 · <span class="work-stars">★ <span id="star-count-inline">395</span> on GitHub</span></p>
-                            <p class="work-honor yc">Y Combinator interview, Summer 2025</p>
-                            <h3 class="work-card-title">Cloi: a local debugging agent for the terminal<span class="work-arrow" aria-hidden="true">↗</span></h3>
-                            <p class="work-card-blurb">Most AI debuggers send your stack traces and source code to someone else's server, which is a dealbreaker when your code or data is private. I wanted one that never leaves your laptop. Cloi reads the error, pulls in the parts of your codebase that matter, and suggests a small fix you can accept or reject — because most bugs just need the right context.</p>
+                            <p class="work-meta"><span class="work-index">01</span>Open source &middot; 2025</p>
+                            <p class="work-honor yc">Selected for an in-person Y Combinator interview &middot; Summer 2025</p>
+                            <h3 class="work-card-title">Cloi: an on-device terminal debugging harness<span class="work-arrow" aria-hidden="true">↗</span></h3>
+                            <p class="work-card-blurb">It started with a 2 a.m. question: why ship private repository code to a remote cluster just to untangle a stack trace? Over a single weekend, I dug into how quantized local checkpoints attend to tracebacks, built an AST-guided retriever that isolates the exact broken call frames, and wired a deterministic unified-diff patcher that runs entirely on laptop silicon. Weeks after pushing the first commit, we were at Y Combinator in Summer 2025 interviewing in person and demoing it live.</p>
+                            <div class="work-story-strip">
+                                <figure class="story-step">
+                                    <img src="assests/codebuger_ex.png" alt="Trace and AST call-frame isolation inside the terminal">
+                                    <figcaption><strong>01 &middot; Tracing the Black Box</strong><span>Opened raw attention maps on 4,000-line files to see why small local weights lost line numbers, then wrote an AST slicer to prune noise.</span></figcaption>
+                                </figure>
+                                <figure class="story-step">
+                                    <img src="assests/cloi-hero.png" alt="Cloi unified-diff patch loop running locally via npx">
+                                    <figcaption><strong>02 &middot; Zero to Shipped in 72 Hours</strong><span>Went from reading local inference specs on Friday night to publishing a zero-config npm CLI harness by Monday morning.</span></figcaption>
+                                </figure>
+                                <figure class="story-step">
+                                    <img src="assests/about/yc-interview.jpg" alt="Gabriel at the Y Combinator interview in Summer 2025">
+                                    <figcaption><strong>03 &middot; Y Combinator Interview (&rsquo;25)</strong><span>Flew out for our in-person Y Combinator interview in Summer 2025 to walk partners through live on-device patch loops.</span></figcaption>
+                                </figure>
+                            </div>
                         </div>
                     </a>
                 </li>
@@ -166,23 +180,6 @@
     <script src="terrain.js?v=4"></script>
     <script src="work-cards.js?v=5"></script>
     <script src="dither.js?v=2"></script>
-    <script src="strata.js?v=6"></script>
-    <script>
-        fetch('https://api.github.com/repos/gabrielchasukjin/cloi')
-            .then(res => res.json())
-            .then(data => {
-                const n = data.stargazers_count;
-                const el = document.getElementById('star-count');
-                if (el) el.textContent = n;
-                const inline = document.getElementById('star-count-inline');
-                if (inline) inline.textContent = n;
-            })
-            .catch(() => {
-                const el = document.getElementById('star-count');
-                if (el) el.textContent = '395';
-                const inline = document.getElementById('star-count-inline');
-                if (inline) inline.textContent = '395';
-            });
-    </script>
+    <script src="strata.js?v=7"></script>
 </body>
 </html>

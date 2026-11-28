@@ -27,11 +27,19 @@
         const card = tpl ? tpl.content.getElementById(id) : document.getElementById(id);
         const q = sel => card && card.querySelector(sel);
         const media = q('.work-card-image img') || q('.work-card-image video');
+        const polImg = q('.yc-polaroid img');
+        const polCap = q('.yc-polaroid figcaption');
+        const storyStrip = q('.work-story-strip');
         return {
             id,
             href: q('a.work-card')?.getAttribute('href') || a.getAttribute('href'),
-            img: media ? (media.tagName === 'VIDEO' ? media.poster : media.getAttribute('src')) : '',
+            video: media && media.tagName === 'VIDEO' ? media.getAttribute('src') : '',
+            img: media ? (media.tagName === 'VIDEO' ? media.getAttribute('poster') || '' : media.getAttribute('src')) : '',
             alt: media?.getAttribute('alt') || media?.getAttribute('aria-label') || '',
+            polaroidImg: polImg ? polImg.getAttribute('src') : '',
+            polaroidAlt: polImg ? polImg.getAttribute('alt') || '' : '',
+            polaroidCap: polCap ? polCap.textContent.trim() : '',
+            storyHtml: storyStrip ? storyStrip.innerHTML : '',
             meta: (() => {
                 const m = q('.work-meta');
                 if (!m) return '';
@@ -41,6 +49,7 @@
                 return (n ? n + ' · ' : '') + c.textContent.replace(/\s+/g, ' ').trim();
             })(),
             honor: q('.work-honor')?.textContent.trim() || '',
+            honorIsYc: !!q('.work-honor.yc'),
             title: (q('.work-card-title')?.textContent || li.textContent).replace('↗', '').trim(),
             authors: q('.work-authors')?.textContent.trim() || '',
             blurb: q('.work-card-blurb')?.textContent.trim() || '',
@@ -56,13 +65,26 @@
     panel.setAttribute('aria-label', 'Project details. Click outside or press Escape to go back.');
     panel.tabIndex = -1;
     panel.innerHTML = `
-        <div class="sd-media"><img alt=""></div>
+        <div class="sd-media-col">
+            <div class="sd-media">
+                <img alt="">
+                <video muted loop playsinline preload="metadata" hidden></video>
+            </div>
+            <figure class="sd-polaroid" hidden>
+                <img alt="">
+                <figcaption>
+                    <span class="sd-polaroid-badge">Y Combinator Interview &middot; Summer 2025</span>
+                    <span class="sd-polaroid-text"></span>
+                </figcaption>
+            </figure>
+        </div>
         <div class="sd-body">
             <p class="sd-meta"></p>
             <p class="sd-honor"></p>
             <h3 class="sd-title"></h3>
             <p class="sd-authors"></p>
             <p class="sd-blurb"></p>
+            <div class="sd-story-strip" hidden></div>
             <p class="sd-links"><a class="sd-open" target="_blank" rel="noopener">Open project <span aria-hidden="true">↗</span></a></p>
         </div>
         <canvas class="sd-veil" aria-hidden="true"></canvas>`;
@@ -91,15 +113,47 @@
 
     function fillPanel(k) {
         const p = projects[k];
-        $('.sd-media img').src = p.img;
-        $('.sd-media img').alt = p.alt;
+        const imgEl = $('.sd-media img');
+        const vidEl = $('.sd-media video');
+        if (p.video) {
+            imgEl.hidden = true;
+            vidEl.hidden = false;
+            vidEl.src = p.video;
+            vidEl.poster = p.img || '';
+            vidEl.setAttribute('aria-label', p.alt);
+            vidEl.play().catch(() => {});
+        } else {
+            vidEl.pause();
+            vidEl.hidden = true;
+            imgEl.hidden = false;
+            imgEl.src = p.img;
+            imgEl.alt = p.alt;
+        }
+        const polFig = $('.sd-polaroid');
+        if (p.polaroidImg) {
+            polFig.hidden = false;
+            $('.sd-polaroid img').src = p.polaroidImg;
+            $('.sd-polaroid img').alt = p.polaroidAlt;
+            $('.sd-polaroid-text').textContent = p.polaroidCap;
+        } else {
+            polFig.hidden = true;
+        }
         $('.sd-meta').textContent = p.meta;
         $('.sd-honor').textContent = p.honor;
         $('.sd-honor').hidden = !p.honor;
+        $('.sd-honor').classList.toggle('yc', !!p.honorIsYc);
         $('.sd-title').textContent = p.title;
         $('.sd-authors').textContent = p.authors;
         $('.sd-authors').hidden = !p.authors;
         $('.sd-blurb').textContent = p.blurb;
+        const stripEl = $('.sd-story-strip');
+        if (p.storyHtml) {
+            stripEl.innerHTML = p.storyHtml;
+            stripEl.hidden = false;
+        } else {
+            stripEl.innerHTML = '';
+            stripEl.hidden = true;
+        }
         $('.sd-open').href = p.href;
     }
 
@@ -219,8 +273,10 @@
 
     function placePanel(k) {
         const h = panel.offsetHeight;
+        const neededH = Math.max(cssH, h + 36);
+        root.style.minHeight = neededH + 'px';
         const y = (top0 + step * k) - h / 2;
-        panel.style.top = Math.max(0, Math.min(cssH - h, y)) + 'px';
+        panel.style.top = Math.max(0, Math.min(neededH - h, y)) + 'px';
     }
 
     // ---------- animation ----------
@@ -241,7 +297,7 @@
             if (t >= 380 && !panel.hidden) { panel.hidden = true; root.classList.remove('is-open'); }
             state[k].dis = 1 - clamp01((t - 380) / 620);
             state.forEach((st, i) => { if (i !== k) st.fade = 1 - ease((t - 380) / 520); });
-            if (t >= CLOSE_MS) { state.forEach(st => { st.dis = 0; st.fade = 0; }); anim = null; open = -1; }
+            if (t >= CLOSE_MS) { root.style.minHeight = ''; state.forEach(st => { st.dis = 0; st.fade = 0; }); anim = null; open = -1; }
         }
         return true;
     }
