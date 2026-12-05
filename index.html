@@ -1,185 +1,108 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gabriel Cha</title>
-    <meta name="description" content="ML engineer and data scientist — fine-tuning LLMs and building agentic harnesses. Studying data science at Columbia.">
-
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="Gabriel Cha">
-    <meta property="og:title" content="Gabriel Cha">
-    <meta property="og:description" content="ML engineer and data scientist — fine-tuning LLMs and building agentic harnesses. Studying data science at Columbia.">
-    <meta property="og:url" content="https://gabrielcha.com/">
-    <meta property="og:image" content="https://gabrielcha.com/assests/hero.jpg">
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Gabriel Cha">
-    <meta name="twitter:description" content="ML engineer and data scientist — fine-tuning LLMs and building agentic harnesses.">
-    <meta name="twitter:image" content="https://gabrielcha.com/assests/hero.jpg">
-
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-0JP39JP51D"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'G-0JP39JP51D');
-    </script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <script src="theme.js?v=1"></script>
-    <script>document.documentElement.classList.add('js');</script>
-    <link rel="stylesheet" href="styles.css?v=91">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gabriel Cha</title>
+  <meta name="description" content="Gabriel Cha's personal site">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #ffffff;
+      --text: #3a3a3a;
+      --heading: #000000;
+      --link: #3aa76d;
+      --border: #e6e6e6;
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "EB Garamond", Garamond, Georgia, serif;
+      font-size: 1.25rem;
+      line-height: 1.6;
+    }
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem 2rem;
+    }
+    .content {
+      display: grid;
+      grid-template-columns: minmax(0, 28rem) minmax(0, 28rem);
+      gap: 5rem;
+      align-items: center;
+    }
+    .photo {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    h1 {
+      margin: 0 0 2rem;
+      color: var(--heading);
+      font-size: 2.75rem;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+    p { margin: 0 0 1.5rem; }
+    a { color: var(--link); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    a:focus-visible { outline: 2px solid var(--link); outline-offset: 3px; }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2.5rem 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 3.5rem;
+    }
+    footer a { color: var(--heading); font-size: 1.1rem; }
+    @media (max-width: 860px) {
+      .content { grid-template-columns: minmax(0, 28rem); gap: 2.5rem; }
+      main { padding: 2.5rem 1.5rem; }
+      h1 { font-size: 2.25rem; }
+      footer { gap: 2rem; }
+    }
+  </style>
 </head>
 <body>
-
-
-    <nav class="top-actions" aria-label="Site">
-        <button class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false"><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1z"/></svg><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1.8v2.4M12 19.8v2.4M1.8 12h2.4M19.8 12h2.4M4.8 4.8l1.7 1.7M17.5 17.5l1.7 1.7M4.8 19.2l1.7-1.7M17.5 6.5l1.7-1.7"/></g></svg></button>
-        <a href="about.html" class="pill-link">About me <span aria-hidden="true">→</span></a>
-    </nav>
-
-    <div class="main-wrapper" id="intro">
-        <!-- who I am: photo on the left; name, tagline, bio, and credentials on the right -->
-        <section class="intro reveal" aria-label="About Gabriel">
-            <div class="hero-portrait">
-                <img src="assests/hero.jpg" alt="Gabriel Cha — portrait at the beach">
-            </div>
-            <div class="intro-text">
-                <p class="hero-eyebrow">Portfolio &middot; San Francisco</p>
-                <h1 class="intro-name">Gabriel Cha</h1>
-                <p class="intro-tagline">i like to learn, think, build.</p>
-                <p class="intro-bio">I'm Gabriel, software engineer @ pax ai (YC S24), interested in where tech is heading, crafting and steering harnesses to surface signals from incredibly complex, noisy data and create impactful stories.</p>
-            </div>
-        </section>
-
-        <section class="work-section">
-            <h2 class="reveal">Selected work</h2>
-            <!-- one floating slab of terrain per project (strata.js); click one to open its details -->
-            <nav class="strata reveal" aria-label="Projects">
-                <canvas aria-hidden="true"></canvas>
-                <ol class="strata-labels">
-                    <li><a href="https://github.com/gabrielchasukjin/cloi" data-project="work-01" target="_blank" rel="noopener"><span class="strata-index">01</span><span class="strata-name">Cloi</span><span class="strata-meta">Open source &middot; 2025 &middot; ★ 407</span></a></li>
-                    <li><a href="https://dl.acm.org/doi/10.1145/3770762.3772619" data-project="work-02" target="_blank" rel="noopener"><span class="strata-index">02</span><span class="strata-name">SIGCSE 2026 paper</span><span class="strata-meta">Paper · 2026</span></a></li>
-                    <li><a href="https://datascience.ucsd.edu/32-undergraduate-scholarships/" data-project="work-03" target="_blank" rel="noopener"><span class="strata-index">03</span><span class="strata-name">Speech emotion recognition</span><span class="strata-meta">Research · 2024</span></a></li>
-                    <li><a href="https://github.com/dsc-courses/dsc80-2026-fa/blob/main/projects/proj02/project.ipynb" data-project="work-04" target="_blank" rel="noopener"><span class="strata-index">04</span><span class="strata-name">DSC 80: Loan Applications</span><span class="strata-meta">Teaching · 2024</span></a></li>
-                    <li><a href="https://github.com/gabrielchasukjin/LanguageModel/blob/main/model.ipynb" data-project="work-05" target="_blank" rel="noopener"><span class="strata-index">05</span><span class="strata-name">N-gram language model</span><span class="strata-meta">Study project · 2023</span></a></li>
-                </ol>
-            </nav>
-            <!-- project details: not shown on the page; strata.js reads them into the panel
-                 that opens when a slab is clicked -->
-            <template id="project-data">
-            <ul class="work-grid">
-                <li id="work-01">
-                    <a class="work-card" href="https://github.com/gabrielchasukjin/cloi" target="_blank" rel="noopener">
-                        <div class="work-media">
-                            <div class="work-card-image">
-                                <video src="assests/cloi-demo.mp4" poster="assests/cloi-hero.png" muted loop playsinline preload="metadata" aria-label="Cloi patching a broken command in the terminal"></video>
-                            </div>
-                            <figure class="yc-polaroid">
-                                <img src="assests/about/yc-interview.jpg" alt="Gabriel at Y Combinator for an in-person interview, Summer 2025">
-                                <figcaption>Invited to Y Combinator for an in-person interview (Summer &rsquo;25) weeks after shipping Cloi.</figcaption>
-                            </figure>
-                        </div>
-                        <div class="work-card-body">
-                            <p class="work-meta"><span class="work-index">01</span>Open source &middot; 2025 &middot; <span class="work-stars">★ <span id="star-count-inline">407</span> on GitHub</span></p>
-                            <p class="work-honor yc">Selected for an in-person Y Combinator interview &middot; Summer 2025</p>
-                            <h3 class="work-card-title">Cloi: a local debugging agent for the terminal<span class="work-arrow" aria-hidden="true">↗</span></h3>
-                            <p class="work-card-blurb">It started with a question: why send private stack traces and source code to someone else's server just to fix a bug in the terminal? I hooked into zsh so terminal output streams straight to a rotating local log, paired 500 MB CodeBERT embeddings with BM25 keyword search to pull the exact files behind a crash, and wired local Ollama weights (like Phi-4) to propose a clean diff you can accept or reject on your laptop. That build took us to an in-person Y Combinator interview in Summer 2025.</p>
-                            <div class="work-story-strip">
-                                <figure class="story-step">
-                                    <img src="assests/codebuger_ex.png" alt="CodeBERT and BM25 hybrid retrieval matching a terminal stack trace">
-                                    <figcaption><strong>01 &middot; CodeBERT + BM25 Retrieval</strong><span>Combined 500 MB CodeBERT embeddings with BM25 keyword search and a zsh log hook so only the files tied to the traceback enter context.</span></figcaption>
-                                </figure>
-                                <figure class="story-step">
-                                    <img src="assests/cloi-hero.png" alt="Cloi diff patch loop running locally via npm">
-                                    <figcaption><strong>02 &middot; Zero-Setup Local Weights</strong><span>Shipped `@cloi-ai/cloi` on npm so a single `cloi` command indexes the repo, runs local Ollama checkpoints, and previews the diff in place.</span></figcaption>
-                                </figure>
-                                <figure class="story-step">
-                                    <img src="assests/about/yc-interview.jpg" alt="Gabriel at the Y Combinator interview in Summer 2025">
-                                    <figcaption><strong>03 &middot; Y Combinator Interview (&rsquo;25)</strong><span>Flew out for our in-person Y Combinator interview in Summer 2025 to walk partners through live on-device terminal debugging.</span></figcaption>
-                                </figure>
-                            </div>
-                        </div>
-                    </a>
-                </li>
-                <li id="work-02">
-                    <a class="work-card" href="https://dl.acm.org/doi/10.1145/3770762.3772619" target="_blank" rel="noopener">
-                        <div class="work-media">
-                            <div class="work-card-image">
-                                <img src="assests/contentgen-hero.png" alt="ContentGen — JupyterLab extension generating a practice question">
-                            </div>
-                        </div>
-                        <div class="work-card-body">
-                            <p class="work-meta"><span class="work-index">02</span>Paper · 2026</p>
-                            <p class="work-honor">Accepted to ACM SIGCSE 2026</p>
-                            <h3 class="work-card-title">ContentGen: Improving LLM-Generated Educational Content for Data Science<span class="work-arrow" aria-hidden="true">↗</span></h3>
-                            <p class="work-authors">Jiaen Yu*, Ylesia Wu*, Gabriel Cha, Ayush Shah, Sam Lau · UC San Diego</p>
-                            <p class="work-card-blurb">We needed practice problems for the intro data science courses we taught at UCSD, so we built a JupyterLab tool that drafts questions from the instructor's own notebook, then tested which prompts actually made them better. Six instructors tried it and found it useful.</p>
-                        </div>
-                    </a>
-                </li>
-                <li id="work-03">
-                    <a class="work-card" href="https://datascience.ucsd.edu/32-undergraduate-scholarships/" target="_blank" rel="noopener">
-                        <div class="work-media">
-                            <div class="work-card-image">
-                                <img src="assests/ser.png" alt="Speech emotion recognition pipeline">
-                            </div>
-                        </div>
-                        <div class="work-card-body">
-                            <p class="work-meta"><span class="work-index">03</span>Research · 2024</p>
-                            <p class="work-honor">Funded by the UCSD HDSI Undergraduate Research Scholarship</p>
-                            <h3 class="work-card-title">Speech emotion recognition with CNNs, SVMs, and ViTs<span class="work-arrow" aria-hidden="true">↗</span></h3>
-                            <p class="work-card-blurb">Can a model hear how someone feels? Two teammates and I trained models on 12,000 voice clips, and our best one got 86% right. What stayed with me was how sure it was when it was wrong — calling anger sadness with high confidence. That's what pulled me toward making models easier to understand.</p>
-                        </div>
-                    </a>
-                </li>
-                <li id="work-04">
-                    <a class="work-card" href="https://github.com/dsc-courses/dsc80-2026-fa/blob/main/projects/proj02/project.ipynb" target="_blank" rel="noopener">
-                        <div class="work-media">
-                            <div class="work-card-image">
-                                <img src="assests/dsc80-loans.png?v=2" alt="DSC 80 Project 2, Loan Applications: the notebook's title, the interest rate by credit score boxplot students build, and the project's three parts">
-                            </div>
-                        </div>
-                        <div class="work-card-body">
-                            <p class="work-meta"><span class="work-index">04</span>Teaching · 2024</p>
-                            <p class="work-honor">Used by 2,000+ students across 12 terms of DSC 80</p>
-                            <h3 class="work-card-title">Loan Applications: the pandas project I wrote for DSC 80<span class="work-arrow" aria-hidden="true">↗</span></h3>
-                            <p class="work-authors">DSC 80, The Practice and Application of Data Science · UC San Diego</p>
-                            <p class="work-card-blurb">As a TA, I designed this project from zero to one: I picked real loan application data, shaped it into a story about how lenders decide who gets which interest rate, and wrote the questions that walk students through it. They clean messy job titles and dates, bin credit scores, and run a permutation test on personal statements. More than 2,000 students have learned the fundamentals of data science from it.</p>
-                        </div>
-                    </a>
-                </li>
-                <li id="work-05">
-                    <a class="work-card" href="https://github.com/gabrielchasukjin/LanguageModel/blob/main/model.ipynb" target="_blank" rel="noopener">
-                        <div class="work-media">
-                            <div class="work-card-image">
-                                <img src="assests/LM.png" alt="N-gram language model output">
-                            </div>
-                        </div>
-                        <div class="work-card-body">
-                            <p class="work-meta"><span class="work-index">05</span>Study project · 2023</p>
-                            <h3 class="work-card-title">An N-Gram language model from first principles<span class="work-arrow" aria-hidden="true">↗</span></h3>
-                            <p class="work-card-blurb">I wanted to understand language models from the ground up, so I built the simplest one: guess the next word by counting what usually comes next. It sounds fluent two words at a time but wanders off over a full sentence, which made me appreciate how much today's models quietly keep track of.</p>
-                        </div>
-                    </a>
-                </li>
-            </ul>
-            </template>
-        </section>
-
-        <footer class="site-footer">
-            <a href="https://www.linkedin.com/in/gabrielcha/" target="_blank">LinkedIn</a>
-            <a href="https://github.com/gabrielchasukjin" target="_blank">GitHub</a>
-            <div class="site-interests">
-                <a href="https://gabrielchasukjin.github.io/airbnb-np-yield-analysis/" target="_blank" rel="noopener" title="Field Note 01: National Park Sanctuary & STR Yield Analysis">interests &middot; national park sanctuary</a>
-            </div>
-        </footer>
+  <main>
+    <div class="content">
+      <img class="photo" src="photo.jpg" alt="Photo of Gabriel Cha">
+      <div>
+        <h1>Gabriel Cha</h1>
+        <p>orchestrating agents to build products clients love</p>
+        <p>currently based in <a href="#">sf</a></p>
+        <p><a href="#">building</a> software and agents at <a href="#">Pax</a> (YC S24)</p>
+        <p>
+          i've worked on agents at <a href="#">Honeywell</a> and <a href="#">Root Access</a>,
+          and did research on context retrieval
+          at UC San Diego (SIGCSE '26)
+        </p>
+        <p>
+          projects: <a href="https://github.com/gabrielchasukjin">Cloi</a>, an open-source terminal agent that debugs your code
+          (YC interview)
+        </p>
+        <p>
+          bs in data science from UC San Diego, dropped out of Columbia University (ms in data science)
+        </p>
+      </div>
     </div>
-
-    <script src="terrain.js?v=4"></script>
-    <script src="work-cards.js?v=5"></script>
-    <script src="dither.js?v=2"></script>
-    <script src="strata.js?v=7"></script>
+  </main>
+  <footer>
+    <a href="https://www.linkedin.com/in/gabrielcha">LinkedIn</a>
+    <a href="https://github.com/gabrielchasukjin">GitHub</a>
+    <a href="mailto:you@example.com">Email</a>
+  </footer>
 </body>
 </html>
