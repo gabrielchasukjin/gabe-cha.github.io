@@ -121,7 +121,7 @@
             if (!w || !h) return;
             const dpr = Math.min(2, window.devicePixelRatio || 1);
             const cols = Math.ceil(w / B), rows = Math.ceil(h / B);
-            const data = sample(img, cols, rows, 'fill');
+            const data = sample(img, cols, rows, 'cover');
             canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
             const g = canvas.getContext('2d');
             g.setTransform(dpr, 0, 0, dpr, 0, 0);

@@ -80,12 +80,21 @@
       h1 { font-size: 1.75rem; }
       footer { gap: 2rem; }
     }
+    /* pixel-dot reveal for the portrait (dither.js) */
+    .dither-layer { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+    .hero-portrait.has-dots { position: relative; }
+    .hero-portrait.has-dots img { opacity: 0; transition: opacity 0.6s ease; }
+    .hero-portrait .portrait-dots { transition: opacity 0.6s ease; }
+    .hero-portrait.dots-done img { opacity: 1; }
+    .hero-portrait.dots-done .portrait-dots { opacity: 0; }
   </style>
 </head>
 <body>
   <main>
     <div class="content">
-      <img class="photo" src="assests/hero.jpg" alt="Anime-style illustration of Gabriel Cha at the beach">
+      <div class="hero-portrait">
+        <img class="photo" src="assests/hero.jpg" alt="Anime-style illustration of Gabriel Cha at the beach">
+      </div>
       <div>
         <h1>Gabriel Cha</h1>
         <p>orchestrating agents to build products clients love</p>
@@ -105,5 +114,6 @@
     <a href="https://www.linkedin.com/in/gabrielcha">LinkedIn</a>
     <a href="https://github.com/gabrielchasukjin">GitHub</a>
   </footer>
+  <script src="dither.js?v=3"></script>
 </body>
 </html>
