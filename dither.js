@@ -105,9 +105,10 @@
         });
     }
 
-    // ---------- 3. portrait: coarse color dots that smoothly sharpen into the illustration ----------
-    // Dots at rest; hover (or, on touch, scrolling it into view) shrinks the dots continuously and
-    // cross-fades to the real image. Moving away runs it back.
+    // ---------- 3. portrait: a wave washes the dots away to reveal the illustration ----------
+    // Dots at rest. Hover (or, on touch, scrolling it into view) sends a wavy tide line across the
+    // portrait: ahead of it the dots sit still, near it they bob and shrink like foam, behind it the
+    // real image shows. Moving away pulls the tide back out.
     function setupPortrait() {
         const wrap = document.querySelector('.hero-portrait');
         const img = wrap && wrap.querySelector('img');
@@ -117,53 +118,103 @@
         canvas.setAttribute('aria-hidden', 'true');
         wrap.appendChild(canvas);
         wrap.classList.add('has-dots');
+        const g = canvas.getContext('2d');
 
-        const draw = B => {
-            const w = img.clientWidth, h = img.clientHeight;
-            if (!w || !h) return;
+        const B = 12, L = 4;                         // dot pitch (css px), color levels per channel
+        let W = 0, H = 0, dots = [], crop = null;
+        const layout = () => {
+            W = img.clientWidth; H = img.clientHeight;
+            if (!W || !H) return false;
             const dpr = Math.min(2, window.devicePixelRatio || 1);
-            const cols = Math.ceil(w / B), rows = Math.ceil(h / B);
-            const data = sample(img, cols, rows, 'cover');
-            if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
-            if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
-            const g = canvas.getContext('2d');
+            canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
             g.setTransform(dpr, 0, 0, dpr, 0, 0);
-            g.clearRect(0, 0, w, h);
-            const L = 4;                             // levels per channel
-            const r = B * 0.46;
+            const cols = Math.ceil(W / B), rows = Math.ceil(H / B);
+            const data = sample(img, cols, rows, 'cover');
+            const ch = (v, t) => Math.round(Math.min(L - 1, Math.max(0, v / 255 * (L - 1) + t))) * 255 / (L - 1);
+            dots = [];
             for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
                 const q = (y * cols + x) * 4, t = bayer(x, y) - 0.5;
-                const ch = v => Math.round(Math.min(L - 1, Math.max(0, v / 255 * (L - 1) + t))) * 255 / (L - 1);
-                g.fillStyle = `rgb(${ch(data[q])},${ch(data[q + 1])},${ch(data[q + 2])})`;
-                g.beginPath();
-                g.arc(x * B + B / 2, y * B + B / 2, r, 0, Math.PI * 2);
-                g.fill();
+                dots.push({ x: x * B + B / 2, y: y * B + B / 2,
+                    c: `rgb(${ch(data[q], t)},${ch(data[q + 1], t)},${ch(data[q + 2], t)})` });
             }
+            const iw = img.naturalWidth, ih = img.naturalHeight, k = Math.max(W / iw, H / ih);
+            crop = { sw: W / k, sh: H / k, sx: (iw - W / k) / 2, sy: (ih - H / k) / 2 };
+            return true;
         };
 
-        const BIG = 14, SMALL = 3, DUR = 900;     // dot size at rest, at the end; ms for a full run
-        const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-        let p = 0, target = 0, last = 0, raf = 0;
-        const render = () => {
-            const e = ease(p);
-            draw(BIG * Math.pow(SMALL / BIG, e));      // geometric, so the shrink feels even
-            const fade = Math.min(1, Math.max(0, (e - 0.6) / 0.4));
-            img.style.opacity = fade;
-            canvas.style.opacity = 1 - fade;
+        // the tide line: x position of the wave front at height y, time t (s), progress p (0..1)
+        const BAND = 70;                             // width of the foamy zone behind the front
+        const amp = () => Math.max(18, H * 0.06);
+        const front = (y, t, p) => {
+            const A = amp();
+            const wob = 0.6 * Math.sin(y * 0.018 + t * 2.4) + 0.4 * Math.sin(y * 0.041 - t * 3.7);
+            return -A - BAND + p * (W + 2 * A + 2 * BAND) + A * wob;
         };
+
+        const render = (p, t) => {
+            g.clearRect(0, 0, W, H);
+            if (p > 0) {
+                // the revealed water side: image clipped to everything left of the tide line
+                g.save();
+                g.beginPath();
+                g.moveTo(-1, -1);
+                for (let y = -1; y <= H + 6; y += 6) g.lineTo(front(y, t, p), y);
+                g.lineTo(-1, H + 6);
+                g.closePath();
+                g.clip();
+                g.drawImage(img, crop.sx, crop.sy, crop.sw, crop.sh, 0, 0, W, H);
+                g.restore();
+            }
+            // dots: still ahead of the wave, bobbing and shrinking as it passes
+            for (const o of dots) {
+                const d = front(o.y, t, p) - o.x;     // > 0 means the wave has reached this dot
+                if (d > BAND) continue;
+                let r = B * 0.46, dx = 0, dy = 0;
+                if (d > -BAND) {
+                    const near = 1 - Math.abs(d) / BAND;      // 0 far away .. 1 at the front
+                    dy = Math.sin(o.x * 0.09 - t * 6) * 4 * near;
+                    dx = Math.cos(o.y * 0.07 + t * 5) * 2 * near;
+                    if (d > 0) r *= 1 - d / BAND;
+                }
+                if (r < 0.4) continue;
+                g.fillStyle = o.c;
+                g.beginPath();
+                g.arc(o.x + dx, o.y + dy, r, 0, Math.PI * 2);
+                g.fill();
+            }
+            if (p > 0 && p < 1) {
+                // foam along the crest
+                g.beginPath();
+                for (let y = -1; y <= H + 6; y += 6) {
+                    const x = front(y, t, p) + 3 * Math.sin(y * 0.12 - t * 8);
+                    y < 0 ? g.moveTo(x, y) : g.lineTo(x, y);
+                }
+                g.strokeStyle = 'rgba(255,255,255,0.55)';
+                g.lineWidth = 3;
+                g.stroke();
+            }
+            const done = p >= 1;
+            img.style.opacity = done ? 1 : 0;
+            canvas.style.opacity = done ? 0 : 1;
+        };
+
+        const DUR = 1400;                            // ms for a full wash
+        const ease = t => t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2;
+        let p = 0, target = 0, last = 0, raf = 0, t0 = 0;
         const tick = now => {
+            if (!t0) t0 = now;
             const dt = last ? now - last : 16;
             last = now;
-            const step = dt / DUR;
-            p = target > p ? Math.min(target, p + step) : Math.max(target, p - step);
-            render();
+            p = target > p ? Math.min(target, p + dt / DUR) : Math.max(target, p - dt / DUR);
+            render(ease(p), (now - t0) / 1000);
             raf = p !== target ? requestAnimationFrame(tick) : 0;
             if (!raf) last = 0;
         };
         const go = to => { target = to; if (!raf) raf = requestAnimationFrame(tick); };
 
         whenLoaded(img).then(() => {
-            render();
+            if (!layout()) return;
+            render(0, 0);
             if (canHover) {
                 wrap.addEventListener('mouseenter', () => go(1));
                 wrap.addEventListener('mouseleave', () => go(0));
@@ -175,7 +226,7 @@
                 }, { threshold: 0.45 }).observe(wrap);
             }
             let rt;
-            addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
+            addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { if (layout()) render(ease(p), 0); }, 150); });
         });
     }
 
