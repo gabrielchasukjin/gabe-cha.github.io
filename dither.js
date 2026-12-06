@@ -105,7 +105,9 @@
         });
     }
 
-    // ---------- 3. portrait: coarse color dots that sharpen, then the illustration ----------
+    // ---------- 3. portrait: coarse color dots that smoothly sharpen into the illustration ----------
+    // Dots at rest; hover (or, on touch, scrolling it into view) shrinks the dots continuously and
+    // cross-fades to the real image. Moving away runs it back.
     function setupPortrait() {
         const wrap = document.querySelector('.hero-portrait');
         const img = wrap && wrap.querySelector('img');
@@ -122,31 +124,58 @@
             const dpr = Math.min(2, window.devicePixelRatio || 1);
             const cols = Math.ceil(w / B), rows = Math.ceil(h / B);
             const data = sample(img, cols, rows, 'cover');
-            canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
+            if (canvas.width !== Math.round(w * dpr)) canvas.width = Math.round(w * dpr);
+            if (canvas.height !== Math.round(h * dpr)) canvas.height = Math.round(h * dpr);
             const g = canvas.getContext('2d');
             g.setTransform(dpr, 0, 0, dpr, 0, 0);
             g.clearRect(0, 0, w, h);
             const L = 4;                             // levels per channel
+            const r = B * 0.46;
             for (let y = 0; y < rows; y++) for (let x = 0; x < cols; x++) {
                 const q = (y * cols + x) * 4, t = bayer(x, y) - 0.5;
-                const ch = v => Math.round(Math.min(L - 1, Math.max(0, v / 255 * (L - 1) + t)) ) * 255 / (L - 1);
+                const ch = v => Math.round(Math.min(L - 1, Math.max(0, v / 255 * (L - 1) + t))) * 255 / (L - 1);
                 g.fillStyle = `rgb(${ch(data[q])},${ch(data[q + 1])},${ch(data[q + 2])})`;
-                const r = B * 0.46;
                 g.beginPath();
                 g.arc(x * B + B / 2, y * B + B / 2, r, 0, Math.PI * 2);
                 g.fill();
             }
         };
 
+        const BIG = 14, SMALL = 3, DUR = 900;     // dot size at rest, at the end; ms for a full run
+        const ease = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+        let p = 0, target = 0, last = 0, raf = 0;
+        const render = () => {
+            const e = ease(p);
+            draw(BIG * Math.pow(SMALL / BIG, e));      // geometric, so the shrink feels even
+            const fade = Math.min(1, Math.max(0, (e - 0.6) / 0.4));
+            img.style.opacity = fade;
+            canvas.style.opacity = 1 - fade;
+        };
+        const tick = now => {
+            const dt = last ? now - last : 16;
+            last = now;
+            const step = dt / DUR;
+            p = target > p ? Math.min(target, p + step) : Math.max(target, p - step);
+            render();
+            raf = p !== target ? requestAnimationFrame(tick) : 0;
+            if (!raf) last = 0;
+        };
+        const go = to => { target = to; if (!raf) raf = requestAnimationFrame(tick); };
+
         whenLoaded(img).then(() => {
-            draw(14);
-            const steps = [14, 10, 7, 5, 3.5];
-            new IntersectionObserver(([e], obs) => {
-                if (!e.isIntersecting) return;
-                obs.disconnect();
-                steps.forEach((B, k) => setTimeout(() => draw(B), 180 + k * 170));
-                setTimeout(() => wrap.classList.add('dots-done'), 180 + steps.length * 170 + 60);
-            }, { threshold: 0.45 }).observe(wrap);
+            render();
+            if (canHover) {
+                wrap.addEventListener('mouseenter', () => go(1));
+                wrap.addEventListener('mouseleave', () => go(0));
+            } else {
+                new IntersectionObserver(([e], obs) => {
+                    if (!e.isIntersecting) return;
+                    obs.disconnect();
+                    setTimeout(() => go(1), 250);
+                }, { threshold: 0.45 }).observe(wrap);
+            }
+            let rt;
+            addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(render, 150); });
         });
     }
 
